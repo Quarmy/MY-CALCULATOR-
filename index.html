@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#2196f3"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+     <button class="theme-toggle-button theme-toggle-button-desktop">🌙</button>
+      <div class="main-container">
+      <div class="calculator-container">
+        <button class="menu-button">☰</button>
+       
+        <div class="tabs">
+            <button class="tab-button active" data-tab="calculator">Calculator</button>
+            <button class="tab-button" data-tab="scientific">Scientific</button>
+            <div class="tab-dots">
+                <span class="dot active" data-tab="calculator"></span>
+                <span class="dot" data-tab="scientific"></span>
+            </div>
+        </div>
+
+        <div class="display">
+            <div class="previous-operand"></div>
+            <div class="current-operand">0</div>
+        </div>
+
+        <div class="keypad-grid">
+            <button class="button clear ac" data-btn-type="clear" data-grid-area="ac">AC</button>
+            <button class="button delete" data-btn-type="delete" data-grid-area="del">DEL</button>
+            <button class="button percent" data-btn-type="percent" data-grid-area="percent">%</button>
+            
+            <button class="button operator standard-op" data-op="÷" data-grid-area="op_div">÷</button>
+            <button class="button number" data-grid-area="n7">7</button>
+            <button class="button number" data-grid-area="n8">8</button>
+            <button class="button number" data-grid-area="n9">9</button>
+            <button class="button operator standard-op" data-op="×" data-grid-area="op_mul">×</button>
+            <button class="button number" data-grid-area="n4">4</button>
+            <button class="button number" data-grid-area="n5">5</button>
+            <button class="button number" data-grid-area="n6">6</button>
+            <button class="button operator standard-op" data-op="-" data-grid-area="op_sub">-</button>
+            <button class="button number" data-grid-area="n1">1</button>
+            <button class="button number" data-grid-area="n2">2</button>
+            <button class="button number" data-grid-area="n3">3</button>
+            <button class="button operator standard-op" data-op="+" data-grid-area="op_add">+</button>
+            
+            <button class="button number button-0" data-grid-area="n0">0</button>
+            <button class="button number" data-grid-area="dot">.</button>
+            <button class="button equals" data-btn-type="equals" data-grid-area="equals">=</button>
+            
+            <button class="button memory scientific-op" data-op="mem-c" data-grid-area="mem_c">MC</button>
+            <button class="button memory scientific-op" data-op="mem-r" data-grid-area="mem_r">MR</button>
+            <button class="button memory scientific-op" data-op="mem-p" data-grid-area="mem_p">M+</button>
+            <button class="button memory scientific-op" data-op="mem-m" data-grid-area="mem_m">M-</button>
+
+            <button class="button scientific scientific-op" data-op="sin" data-grid-area="sci_sin">sin</button>
+            <button class="button scientific scientific-op" data-op="cos" data-grid-area="sci_cos">cos</button>
+            <button class="button scientific scientific-op" data-op="tan" data-grid-area="sci_tan">tan</button>
+            <button class="button scientific scientific-op" data-op="log" data-grid-area="sci_log">log</button>
+            <button class="button scientific scientific-op" data-op="ln" data-grid-area="sci_ln">ln</button>
+            <button class="button scientific scientific-op" data-op="pi" data-grid-area="sci_pi">π</button>
+            <button class="button scientific scientific-op" data-op="open-paren" data-grid-area="open-paren">(</button>
+            <button class="button scientific scientific-op" data-op="close-paren" data-grid-area="close-paren">)</button>
+            <button class="button scientific scientific-op" data-op="sqrt" data-grid-area="sci_sqrt">√</button>
+            <button class="button scientific scientific-op" data-op="power" data-grid-area="sci_power">xʸ</button>
+            <button class="button scientific scientific-op" data-op="e" data-grid-area="sci_e">e</button>
+            <button class="button scientific scientific-op" data-op="rad" data-grid-area="rad">RAD</button>
+            <button class="button scientific scientific-op" data-op="inv" data-grid-area="inv">1/x</button>
+        </div>
+    </div>
+
+    <div class="history-panel">
+        <div class="history-controls">
+            <h2 class="history-header">History</h2>
+            <button class="clear-history-button">Clear History</button>
+            <button class="theme-toggle-button theme-toggle-button-mobile">🌙</button>
+        </div>
+        <div class="history-list"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js')
+                .then(reg => console.log('Service Worker registered.'))
+                .catch(err => console.log('Service Worker registration failed:', err));
+        });
+    }
+</script>
+</body>
+</html>
